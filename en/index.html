@@ -27,14 +27,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 }
 .site-header{position:sticky;top:0;z-index:50;transition:transform .3s ease}
 .site-header.is-hidden{transform:translateY(-100%)}
+@media (max-width: 700px){.site-header{position:static}.site-header.is-hidden{transform:none}}
 html{scroll-padding-top:80px}
 .nav-current{text-decoration:underline;text-decoration-color:#FFC400;text-decoration-thickness:3px;text-underline-offset:8px}
 .btn-cta{display:inline-flex;align-items:center;background:#FF3D8B;color:#13213C;text-decoration:none;font-weight:600;border-radius:999px;transition:background-color .2s,color .2s,transform .2s,box-shadow .2s}
-.btn-cta:hover{background:#13213C;color:#FFFFFF;transform:translateY(-2px);box-shadow:0 8px 20px rgba(19,33,60,.25)}
+.btn-cta:hover,.btn-cta:focus-visible{background:#13213C;color:#FFFFFF;transform:translateY(-2px);box-shadow:0 8px 20px rgba(19,33,60,.25)}
 a[style*="999px"],button[style*="999px"],button[type="submit"],.quiz-submit{transition:background-color .2s,color .2s,border-color .2s,transform .2s,box-shadow .2s}
-a[style*="999px"]:hover,button[style*="999px"]:hover,button[type="submit"]:hover,.quiz-submit:hover{background:#13213C !important;color:#FFFFFF !important;border-color:#13213C !important;transform:translateY(-2px);box-shadow:0 8px 20px rgba(19,33,60,.25)}
-header nav > a:not(.btn-cta):hover{text-decoration:underline !important;text-decoration-color:#FFC400;text-decoration-thickness:3px;text-underline-offset:8px}
+a[style*="999px"]:hover,button[style*="999px"]:hover,button[type="submit"]:hover,.quiz-submit:hover,a[style*="999px"]:focus-visible,button[style*="999px"]:focus-visible,button[type="submit"]:focus-visible,.quiz-submit:focus-visible{background:#13213C !important;color:#FFFFFF !important;border-color:#13213C !important;transform:translateY(-2px);box-shadow:0 8px 20px rgba(19,33,60,.25)}
+header nav > a:not(.btn-cta):hover,header nav > a:not(.btn-cta):focus-visible{text-decoration:underline !important;text-decoration-color:#FFC400;text-decoration-thickness:3px;text-underline-offset:8px}
 </style>
+<link rel="stylesheet" href="../assets/accessibilite.css">
+<script src="../assets/accessibilite.js"></script>
 </head>
 <body>
 <a class="skip" href="#contenu">Skip to content</a>
@@ -71,7 +74,7 @@ header nav > a:not(.btn-cta):hover{text-decoration:underline !important;text-dec
 </div>
 </section>
 <section style="padding: 0 24px">
-<div style="max-width: 1200px; margin: -48px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px">
+<div style="max-width: 1200px; margin: -48px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 24px">
 <div style="background: #FFFFFF; border: 1px solid #DDE3EE; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 8px">
 <div style="font-family: Sora, sans-serif; font-weight: 700; font-size: 40px; color: #1D4ED8">£1.28bn</div>
 <div style="font-size: 18px; line-height: 1.5">stolen through payment fraud in the UK in 2025, up 4% in one year.</div>
@@ -103,7 +106,7 @@ header nav > a:not(.btn-cta):hover{text-decoration:underline !important;text-dec
 <section id="ateliers" style="padding: 80px 24px 64px">
 <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
 <h2 style="margin: 0; font-family: Sora, sans-serif; font-weight: 700; font-size: 40px">Our in-person workshops</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 24px">
 <article style="background: #EEF3FF; border-radius: 20px; padding: 32px; display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 12px; align-content: start">
 <div style="font-size: 16px; font-weight: 600; color: #1D4ED8; text-transform: uppercase; letter-spacing: 1px">Seniors · 1 h 30</div>
 <h3 style="margin: 0; font-family: Sora, sans-serif; font-weight: 700; font-size: 24px">The “White Paw” workshop</h3>
@@ -139,7 +142,7 @@ header nav > a:not(.btn-cta):hover{text-decoration:underline !important;text-dec
 </div>
 <blockquote style="flex: 1 1 320px; margin: 0; background: linear-gradient(160deg, #1D4ED8 0%, #2563EB 100%); color: #FFFFFF; border-radius: 20px; padding: 36px; font-family: Sora, sans-serif; font-weight: 600; font-size: 26px; line-height: 1.35">“Two safeguards are better than one.”<div style="margin-top: 12px; font-family: Inter, sans-serif; font-weight: 500; font-size: 17px; color: #FFFFFF">La Fontaine, The Wolf, the Goat and the Kid</div></blockquote>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 24px">
 <figure style="margin: 0; background: #FFFFFF; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
 <svg viewBox="0 0 320 220" style="width: 100%; height: auto; display: block" role="img" aria-label="The wolf knocks at the door; at the window, the kid asks him to show his white paw">
 <rect x="0" y="196" width="320" height="24" fill="#DDE3EE"></rect>
@@ -215,7 +218,7 @@ header nav > a:not(.btn-cta):hover{text-decoration:underline !important;text-dec
 <h2 style="margin: 0; font-family: Sora, sans-serif; font-weight: 700; font-size: 40px">Let's plan your workshop</h2>
 <p style="margin: 0; font-size: 18px; line-height: 1.6">Free quote. Workshops in person or by video call. I reply within 48 hours.</p>
 <p style="margin: 0; font-size: 16px; color: #4A5568">Fields marked with an asterisk (*) are required.</p>
-<form action="https://formspree.io/f/mljbzonv" method="POST" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
+<form action="https://formspree.io/f/mljbzonv" method="POST" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 20px">
 <input type="hidden" name="_subject" value="New request from the WhitePaw website (English)">
 <div style="display: flex; flex-direction: column; gap: 8px"><label for="nom" style="font-weight: 600">Name <span aria-hidden="true">*</span><span class="sr-only">(required)</span></label><input id="nom" name="nom" type="text" required autocomplete="name" style="font: inherit; padding: 14px 16px; border: 1px solid #8A94A6; border-radius: 10px"></div>
 <div style="display: flex; flex-direction: column; gap: 8px"><label for="structure" style="font-weight: 600">Organisation</label><input id="structure" name="structure" type="text" placeholder="Town hall, company, school…" autocomplete="organization" style="font: inherit; padding: 14px 16px; border: 1px solid #8A94A6; border-radius: 10px"></div>
@@ -257,7 +260,7 @@ header nav > a:not(.btn-cta):hover{text-decoration:underline !important;text-dec
 <script>
 (function(){var h=document.querySelector('.site-header');if(!h)return;var last=window.scrollY;
 window.addEventListener('scroll',function(){var y=window.scrollY;if(Math.abs(y-last)<6)return;
-if(y>last&&y>h.offsetHeight&&!h.contains(document.activeElement)){h.classList.add('is-hidden')}else{h.classList.remove('is-hidden')}
+if(y>last&&y>h.offsetHeight&&!document.documentElement.classList.contains('a11y-calm')&&!h.contains(document.activeElement)){h.classList.add('is-hidden')}else{h.classList.remove('is-hidden')}
 last=y},{passive:true});
 h.addEventListener('focusin',function(){h.classList.remove('is-hidden')});})();
 </script>

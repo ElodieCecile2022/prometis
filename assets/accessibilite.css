@@ -1,0 +1,45 @@
+/* Paramètres d'affichage (accessibilité) — WhitePaw */
+
+/* Bouton d'ouverture, fixé en bas à gauche */
+.a11y-toggle{position:fixed;left:16px;bottom:16px;z-index:60;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 16px;border:2px solid #FFFFFF;border-radius:999px;background:#13213C;color:#FFFFFF;font:600 16px/1.2 Inter,Arial,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(19,33,60,.3)}
+.a11y-toggle:hover,.a11y-toggle:focus-visible{background:#1D4ED8}
+.a11y-toggle svg{width:24px;height:24px;flex:none}
+
+/* Panneau */
+.a11y-panel{position:fixed;left:16px;bottom:80px;z-index:61;width:min(360px,calc(100vw - 32px));max-height:calc(100vh - 112px);overflow:auto;background:#FFFFFF;color:#13213C;border:2px solid #13213C;border-radius:16px;padding:20px;box-shadow:0 16px 40px rgba(19,33,60,.3);font:400 17px/1.5 Inter,Arial,sans-serif}
+.a11y-panel[hidden]{display:none}
+.a11y-panel h2{margin:0 0 4px;font:700 20px/1.3 Sora,Arial,sans-serif}
+.a11y-panel p{margin:0 0 12px;font-size:15px;color:#13213C}
+.a11y-panel fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.a11y-panel legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.a11y-panel label{display:flex;align-items:center;gap:12px;min-height:44px;padding:6px 10px;border-radius:10px;cursor:pointer}
+.a11y-panel label:hover{background:#EEF3FF}
+.a11y-panel input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:#1D4ED8}
+.a11y-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.a11y-actions button{min-height:44px;padding:8px 16px;border-radius:999px;font:600 16px/1.2 Inter,Arial,sans-serif;cursor:pointer;border:2px solid #13213C;background:#FFFFFF;color:#13213C}
+.a11y-actions button:hover,.a11y-actions button:focus-visible{background:#13213C;color:#FFFFFF}
+
+/* 1. Texte agrandi */
+html.a11y-zoom body{zoom:1.25}
+
+/* 2. Contraste renforcé */
+html.a11y-contrast [style*="#4A5568"],html.a11y-contrast [style*="#8A94A6"]{color:#000000 !important}
+html.a11y-contrast [style*="#DDE3EE"],html.a11y-contrast [style*="#C9D3E6"],html.a11y-contrast [style*="#8A94A6"]{border-color:#13213C !important}
+html.a11y-contrast main article,html.a11y-contrast main figure{border:2px solid #13213C !important}
+html.a11y-contrast body{color:#000000}
+html.a11y-contrast input::placeholder,html.a11y-contrast textarea::placeholder{color:#13213C;opacity:1}
+
+/* 3. Police plus lisible (dyslexie, fatigue visuelle) */
+html.a11y-dys body,html.a11y-dys body *:not(svg):not(svg *){font-family:Verdana,Tahoma,Arial,sans-serif !important;letter-spacing:.04em !important;word-spacing:.12em !important}
+html.a11y-dys p,html.a11y-dys li,html.a11y-dys label,html.a11y-dys figcaption span{line-height:1.8 !important}
+html.a11y-dys h1,html.a11y-dys h2,html.a11y-dys h3{letter-spacing:.02em !important}
+
+/* 4. Liens soulignés */
+html.a11y-links a:not([style*="999px"]):not(.btn-cta){text-decoration:underline !important;text-decoration-thickness:2px !important;text-underline-offset:4px !important}
+
+/* 5. Animations réduites */
+html.a11y-calm{scroll-behavior:auto !important}
+html.a11y-calm *,html.a11y-calm *::before,html.a11y-calm *::after{transition:none !important;animation:none !important}
+html.a11y-calm a:hover,html.a11y-calm button:hover{transform:none !important}
+
+@media print{.a11y-toggle,.a11y-panel{display:none !important}}

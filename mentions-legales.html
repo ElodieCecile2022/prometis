@@ -27,14 +27,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 }
 .site-header{position:sticky;top:0;z-index:50;transition:transform .3s ease}
 .site-header.is-hidden{transform:translateY(-100%)}
+@media (max-width: 700px){.site-header{position:static}.site-header.is-hidden{transform:none}}
 html{scroll-padding-top:80px}
 .nav-current{text-decoration:underline;text-decoration-color:#FFC400;text-decoration-thickness:3px;text-underline-offset:8px}
 .btn-cta{display:inline-flex;align-items:center;background:#FF3D8B;color:#13213C;text-decoration:none;font-weight:600;border-radius:999px;transition:background-color .2s,color .2s,transform .2s,box-shadow .2s}
-.btn-cta:hover{background:#13213C;color:#FFFFFF;transform:translateY(-2px);box-shadow:0 8px 20px rgba(19,33,60,.25)}
+.btn-cta:hover,.btn-cta:focus-visible{background:#13213C;color:#FFFFFF;transform:translateY(-2px);box-shadow:0 8px 20px rgba(19,33,60,.25)}
 a[style*="999px"],button[style*="999px"],button[type="submit"],.quiz-submit{transition:background-color .2s,color .2s,border-color .2s,transform .2s,box-shadow .2s}
-a[style*="999px"]:hover,button[style*="999px"]:hover,button[type="submit"]:hover,.quiz-submit:hover{background:#13213C !important;color:#FFFFFF !important;border-color:#13213C !important;transform:translateY(-2px);box-shadow:0 8px 20px rgba(19,33,60,.25)}
-header nav > a:not(.btn-cta):hover{text-decoration:underline !important;text-decoration-color:#FFC400;text-decoration-thickness:3px;text-underline-offset:8px}
+a[style*="999px"]:hover,button[style*="999px"]:hover,button[type="submit"]:hover,.quiz-submit:hover,a[style*="999px"]:focus-visible,button[style*="999px"]:focus-visible,button[type="submit"]:focus-visible,.quiz-submit:focus-visible{background:#13213C !important;color:#FFFFFF !important;border-color:#13213C !important;transform:translateY(-2px);box-shadow:0 8px 20px rgba(19,33,60,.25)}
+header nav > a:not(.btn-cta):hover,header nav > a:not(.btn-cta):focus-visible{text-decoration:underline !important;text-decoration-color:#FFC400;text-decoration-thickness:3px;text-underline-offset:8px}
 </style>
+<link rel="stylesheet" href="assets/accessibilite.css">
+<script src="assets/accessibilite.js"></script>
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -154,7 +157,7 @@ Contact : par le <a href="index.html#contact">formulaire de contact</a> du site.
 <script>
 (function(){var h=document.querySelector('.site-header');if(!h)return;var last=window.scrollY;
 window.addEventListener('scroll',function(){var y=window.scrollY;if(Math.abs(y-last)<6)return;
-if(y>last&&y>h.offsetHeight&&!h.contains(document.activeElement)){h.classList.add('is-hidden')}else{h.classList.remove('is-hidden')}
+if(y>last&&y>h.offsetHeight&&!document.documentElement.classList.contains('a11y-calm')&&!h.contains(document.activeElement)){h.classList.add('is-hidden')}else{h.classList.remove('is-hidden')}
 last=y},{passive:true});
 h.addEventListener('focusin',function(){h.classList.remove('is-hidden')});})();
 </script>
